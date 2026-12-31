@@ -1,126 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="Curry.AC VR — a neon-red companion dashboard for guides, personal settings, and developer notes.">
-  <title>Curry.AC VR — Companion Dashboard</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="Curry.AC VR — Curry Bot companion dashboard and item-spawn simulator.">
+<title>Curry.AC VR — V1.1</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard" aria-label="Curry.AC VR home">
-        <span class="brand-mark">C<span>.</span></span>
-        <span class="brand-copy"><strong>CURRY.AC</strong><small>VR COMPANION</small></span>
-      </a>
-      <div class="side-label">WORKSPACE</div>
-      <nav class="nav-list" aria-label="Main navigation">
-        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
-        <button class="nav-item" data-page="guides"><span class="nav-icon">◈</span>Game guides</button>
-        <button class="nav-item" data-page="tools"><span class="nav-icon">⌘</span>Developer tools</button>
-        <button class="nav-item" data-page="checklist"><span class="nav-icon">☑</span>Project checklist</button>
-        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
-        <button class="nav-item" data-page="about"><span class="nav-icon">ⓘ</span>About</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="status-line"><span class="status-dot"></span><span>COMPANION ONLINE</span></div>
-        <p>Independent fan companion.<br>Not affiliated with Animal Company.</p>
-        <span class="version">VERSION 1.0.0</span>
-      </div>
-    </aside>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home"><span class="mark">C<span>.</span></span><span><b>CURRY.AC</b><small>VR CONTROL CENTER</small></span></a>
+  <div class="nav-label">MENU</div>
+  <nav>
+    <button class="nav active" data-page="home">▦ <span>Dashboard</span></button>
+    <button class="nav" data-page="bot">✦ <span>Curry Bot</span><i class="new">NEW</i></button>
+    <button class="nav" data-page="items">◇ <span>Item catalog</span></button>
+    <button class="nav" data-page="guides">◈ <span>VR guides</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+  </nav>
+  <div class="side-bottom"><span class="online"></span> COMPANION ONLINE<small>V1.1.0 • WEB SIMULATOR</small></div>
+</aside>
+<main>
+<header class="topbar"><button class="menu-toggle" id="menuToggle">☰</button><div>CURRY.AC <span>/</span> <b id="crumb">DASHBOARD</b></div><div class="top-status">● LOCAL SESSION</div></header>
 
-    <main class="main-content">
-      <header class="topbar">
-        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-        <div class="breadcrumb"><span>CURRY.AC</span><b>/</b><strong id="crumb">DASHBOARD</strong></div>
-        <div class="top-actions"><span class="live-pill"><i></i> LOCAL SESSION</span><button class="icon-button" id="quickSettings" aria-label="Open settings">⚙</button></div>
-      </header>
-
-      <section class="page active" id="page-dashboard">
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR VR SIDEKICK</div>
-            <h1>WELCOME TO<br><em>CURRY.AC VR</em></h1>
-            <p>A clean companion space for guides, personal notes, project planning, and developer resources.</p>
-            <div class="hero-actions"><button class="primary-btn" data-go="guides">Explore guides <span>↗</span></button><button class="ghost-btn" data-go="checklist">View checklist</button></div>
-          </div>
-          <div class="hero-art" aria-hidden="true"><div class="orb orb-outer"></div><div class="orb orb-inner"></div><div class="orb-core">C<span>.</span></div><div class="orbit-tag tag-top">VR / COMPANION</div><div class="orbit-tag tag-bottom">BUILD 001</div></div>
-        </div>
-
-        <div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h2>Your workspace</h2></div><span class="muted small">PERSONAL • LOCAL</span></div>
-        <div class="stat-grid">
-          <article class="stat-card"><div class="stat-top"><span>GUIDES</span><span class="stat-icon">◈</span></div><strong>03</strong><p>Quick-start resources</p></article>
-          <article class="stat-card"><div class="stat-top"><span>PROJECT TASKS</span><span class="stat-icon">☑</span></div><strong id="taskCount">00 / 04</strong><p>Checklist progress</p></article>
-          <article class="stat-card"><div class="stat-top"><span>VERSION</span><span class="stat-icon">⌘</span></div><strong>1.0.0</strong><p>First companion release</p></article>
-        </div>
-
-        <div class="lower-grid">
-          <article class="panel">
-            <div class="panel-heading"><div><span class="eyebrow">GET STARTED</span><h3>Quick navigation</h3></div><span class="panel-symbol">↗</span></div>
-            <div class="quick-links">
-              <button data-go="guides"><span class="quick-icon">◈</span><span><b>Game guides</b><small>Helpful VR and safety notes</small></span><i>→</i></button>
-              <button data-go="tools"><span class="quick-icon">⌘</span><span><b>Developer tools</b><small>Project and diagnostic resources</small></span><i>→</i></button>
-              <button data-go="checklist"><span class="quick-icon">☑</span><span><b>Build checklist</b><small>Track your companion project</small></span><i>→</i></button>
-            </div>
-          </article>
-          <article class="panel note-panel">
-            <div class="panel-heading"><div><span class="eyebrow">PROJECT NOTE</span><h3>Keep it fair. Keep it safe.</h3></div><span class="note-badge">01</span></div>
-            <p>Curry.AC VR is a standalone companion. It does not inject into, modify, or automate Animal Company.</p>
-            <div class="note-footer"><span class="tiny-dot"></span> BUILT FOR RESPONSIBLE VR</div>
-          </article>
-        </div>
-      </section>
-
-      <section class="page" id="page-guides">
-        <div class="page-intro"><span class="eyebrow">KNOWLEDGE BASE / 01</span><h1>GAME <em>GUIDES</em></h1><p>Useful companion notes for a smoother and more comfortable VR session.</p></div>
-        <div class="guide-grid">
-          <article class="guide-card"><div class="guide-number">GUIDE 001</div><div class="guide-symbol">◉</div><h3>Quest comfort basics</h3><p>Adjust your headset fit, clear your play area, and take breaks when you need them.</p><ul><li>Fit the headset securely without overtightening.</li><li>Use a clear, well-lit boundary area.</li><li>Stop if you feel dizzy or uncomfortable.</li></ul></article>
-          <article class="guide-card"><div class="guide-number">GUIDE 002</div><div class="guide-symbol">⌁</div><h3>Connection checks</h3><p>Before playing, check the basics if a multiplayer session is having trouble.</p><ul><li>Check Wi-Fi and headset connectivity.</li><li>Restart the game if it becomes unresponsive.</li><li>Check official game announcements for outages.</li></ul></article>
-          <article class="guide-card"><div class="guide-number">GUIDE 003</div><div class="guide-symbol">◇</div><h3>Play fair online</h3><p>Keep sessions welcoming and protect your account and other players.</p><ul><li>Never share passwords or login codes.</li><li>Avoid unofficial cheat tools and suspicious APKs.</li><li>Use the game's own reporting features for issues.</li></ul></article>
-        </div>
-        <div class="callout"><span>!</span><p><b>Compatibility note:</b> This companion does not verify or promise compatibility with any particular Animal Company update. Check official sources for current game information.</p></div>
-      </section>
-
-      <section class="page" id="page-tools">
-        <div class="page-intro"><span class="eyebrow">WORKBENCH / 02</span><h1>DEVELOPER <em>TOOLS</em></h1><p>Lightweight helpers and references for managing this companion project.</p></div>
-        <div class="tool-grid">
-          <article class="tool-card"><span class="tool-icon">⌘</span><h3>Project structure</h3><p>Keep HTML, CSS, and JavaScript separated for easier maintenance.</p><span class="tool-tag">WEB DEVELOPMENT</span></article>
-          <article class="tool-card"><span class="tool-icon">▤</span><h3>Browser diagnostics</h3><p>Use your browser's developer console to inspect errors and test changes.</p><span class="tool-tag">DEBUGGING</span></article>
-          <article class="tool-card"><span class="tool-icon">⇧</span><h3>GitHub Pages</h3><p>Publish this static site from a repository without a traditional server.</p><a class="text-link" href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">Read publishing guide ↗</a></article>
-          <article class="tool-card"><span class="tool-icon">⬡</span><h3>Safe configuration</h3><p>Store only non-sensitive preferences in this browser. Never put passwords or tokens in front-end files.</p><span class="tool-tag">PRIVACY</span></article>
-        </div>
-        <div class="panel code-panel"><div class="panel-heading"><div><span class="eyebrow">PROJECT FILES</span><h3>Three-file starter</h3></div><span class="version">STATIC SITE</span></div><div class="file-row"><span>◇</span> index.html <small>Page structure</small></div><div class="file-row"><span>◇</span> style.css <small>Visual design</small></div><div class="file-row"><span>◇</span> app.js <small>Navigation and interactions</small></div></div>
-      </section>
-
-      <section class="page" id="page-checklist">
-        <div class="page-intro"><span class="eyebrow">BUILD TRACKER / 03</span><h1>PROJECT <em>CHECKLIST</em></h1><p>Your progress is saved locally in this browser on this device.</p></div>
-        <article class="panel checklist-panel"><div class="panel-heading"><div><span class="eyebrow">VERSION 1.0.0</span><h3>Launch tasks</h3></div><span class="progress-label" id="progressLabel">0% COMPLETE</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="check-items" id="checkItems">
-          <label class="check-item"><input type="checkbox" data-task="repo"><span class="custom-check"></span><span><b>Create GitHub repository</b><small>Store the website source files.</small></span></label>
-          <label class="check-item"><input type="checkbox" data-task="files"><span class="custom-check"></span><span><b>Add the three website files</b><small>Upload index.html, style.css, and app.js.</small></span></label>
-          <label class="check-item"><input type="checkbox" data-task="pages"><span class="custom-check"></span><span><b>Enable GitHub Pages</b><small>Publish from the main branch and root folder.</small></span></label>
-          <label class="check-item"><input type="checkbox" data-task="test"><span class="custom-check"></span><span><b>Test on phone and Quest browser</b><small>Check navigation, layout, and links.</small></span></label>
-        </div><button class="ghost-btn reset-btn" id="resetChecklist">Reset checklist</button></article>
-      </section>
-
-      <section class="page" id="page-settings">
-        <div class="page-intro"><span class="eyebrow">PREFERENCES / 04</span><h1>YOUR <em>SETTINGS</em></h1><p>Personalize this companion on the current browser.</p></div>
-        <article class="panel settings-panel"><div class="setting-row"><div><b>Display name</b><small>Shown in this browser only.</small></div><input id="displayName" type="text" maxlength="24" placeholder="VR Explorer"></div><div class="setting-row"><div><b>Reduce visual effects</b><small>Use fewer animated background effects.</small></div><label class="switch"><input type="checkbox" id="reduceMotion"><span></span></label></div><div class="setting-row"><div><b>Neon accent intensity</b><small>Adjust the interface glow.</small></div><select id="glowLevel"><option value="soft">Soft</option><option value="normal" selected>Normal</option><option value="strong">Strong</option></select></div><div class="settings-actions"><button class="primary-btn" id="saveSettings">Save settings</button><span class="save-status" id="saveStatus" role="status"></span></div></article>
-        <div class="callout"><span>i</span><p>Preferences are stored in this browser using local storage. They are not synced to your friend's device.</p></div>
-      </section>
-
-      <section class="page" id="page-about">
-        <div class="page-intro"><span class="eyebrow">PROJECT INFORMATION / 05</span><h1>ABOUT <em>CURRY.AC</em></h1><p>A small, shareable companion project made for mobile-first use.</p></div>
-        <article class="panel about-panel"><div class="about-logo">C<span>.</span></div><h2>Curry.AC VR</h2><span class="version">VERSION 1.0.0 • STATIC WEB APP</span><p>This independent companion provides guides, project notes, and lightweight local preferences. It is not an official Animal Company product and is not affiliated with its developers, Meta, or their partners.</p><div class="about-links"><a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.meta.com/quest/" target="_blank" rel="noopener">Meta Quest ↗</a></div></article>
-      </section>
-
-      <footer class="footer"><span>© <span id="year"></span> CURRY.AC VR</span><span>INDEPENDENT COMPANION • NOT AN OFFICIAL GAME PRODUCT</span></footer>
-    </main>
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="eyebrow">YOUR VR CONTROL CENTER</div>
+    <h1>WELCOME TO<br><em>CURRY.AC VR</em></h1>
+    <p>Your companion dashboard, with Curry Bot, a searchable item catalog, and a safe in-browser spawn simulator.</p>
+    <div class="actions"><button class="primary" data-go="bot">OPEN CURRY BOT ↗</button><button class="secondary" data-go="items">VIEW ITEM CATALOG</button></div>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="stats">
+    <article><small>COMPANION VERSION</small><strong>1.1.0</strong><span>Updated dashboard</span></article>
+    <article><small>SIMULATED ITEMS</small><strong id="homeCount">0</strong><span>In this browser session</span></article>
+    <article><small>BOT STATUS</small><strong class="red-text">READY</strong><span>Text commands enabled</span></article>
+  </div>
+  <div class="panel intro-panel"><div><div class="eyebrow">QUICK START</div><h2>Meet Curry Bot</h2><p>Open Curry Bot and type <b>spawn red crowbar</b> or <b>spawn flashlight</b>. The simulator will add the item to your local list.</p></div><button class="primary" data-go="bot">TRY IT NOW →</button></div>
+  <p class="disclaimer">IMPORTANT: This is a standalone website simulator. It does not connect to, modify, or spawn objects inside Animal Company.</p>
+</section>
+
+<section class="page" id="page-bot">
+  <div class="page-head"><div class="eyebrow">ASSISTANT / 01</div><h1>CURRY <em>BOT</em></h1><p>Type a command and Curry Bot will respond inside this companion website.</p></div>
+  <div class="bot-layout">
+    <div class="panel chat-panel">
+      <div class="chat-head"><div class="bot-avatar">C<span>.</span></div><div><b>Curry Bot</b><small><span class="online"></span> Ready to help</small></div><span class="tag">V1.1</span></div>
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="message bot-message"><b>CURRY BOT</b><p>Hey! I'm Curry Bot. Try <code>spawn red crowbar</code>, <code>spawn flashlight</code>, <code>list items</code>, or <code>clear items</code>.</p></div>
+      </div>
+      <form id="commandForm" class="command-form"><input id="commandInput" autocomplete="off" placeholder="Type a command..." aria-label="Type a command"><button class="primary" type="submit">SEND</button></form>
+      <div class="hint">Try: <button class="hint-command" data-command="spawn red crowbar">spawn red crowbar</button> <button class="hint-command" data-command="spawn flashlight">spawn flashlight</button></div>
+    </div>
+    <div class="panel spawned-panel"><div class="panel-title"><div><div class="eyebrow">LOCAL SIMULATION</div><h2>Spawned items</h2></div><button class="clear-btn" id="clearItems">CLEAR ALL</button></div><div id="spawnedList" class="spawned-list"><div class="empty">No simulated items yet.<br>Send a spawn command to add one.</div></div><div class="sim-note">These are visual entries in the website only — not in-game objects.</div></div>
+  </div>
+</section>
+
+<section class="page" id="page-items">
+  <div class="page-head"><div class="eyebrow">ITEM DATABASE / 02</div><h1>ITEM <em>CATALOG</em></h1><p>Search the demo catalog and add items to the local simulator.</p></div>
+  <div class="panel catalog-panel"><input id="itemSearch" class="search" placeholder="Search items..." aria-label="Search items"><div class="catalog-grid" id="catalogGrid"></div></div>
+</section>
+
+<section class="page" id="page-guides">
+  <div class="page-head"><div class="eyebrow">HELP CENTER / 03</div><h1>VR <em>GUIDES</em></h1><p>Quick tips for a smoother Quest session.</p></div>
+  <div class="guide-grid">
+    <article class="panel"><div class="eyebrow">GUIDE 001</div><h2>Quest 3S setup</h2><p>Fit the headset comfortably, set your boundary, and make sure your play area is clear before starting.</p></article>
+    <article class="panel"><div class="eyebrow">GUIDE 002</div><h2>Connection help</h2><p>Check Wi-Fi, restart an unresponsive app, and consult official game support for service issues.</p></article>
+    <article class="panel"><div class="eyebrow">GUIDE 003</div><h2>Stay safe online</h2><p>Never share account passwords or install suspicious files that promise cheats or unauthorized access.</p></article>
+  </div>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="page-head"><div class="eyebrow">PREFERENCES / 04</div><h1>YOUR <em>SETTINGS</em></h1><p>Choose a display name for this browser.</p></div>
+  <div class="panel settings-panel"><label>Display name<input id="displayName" maxlength="24" placeholder="VR Explorer"></label><button class="primary" id="saveSettings">SAVE SETTINGS</button><span id="saveStatus" role="status"></span></div>
+</section>
+
+<footer>© <span id="year"></span> CURRY.AC VR • INDEPENDENT COMPANION • NOT AN OFFICIAL GAME PRODUCT</footer>
+</main>
+</div>
 </body>
 </html>

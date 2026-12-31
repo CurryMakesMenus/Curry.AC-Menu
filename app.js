@@ -1,103 +1,89 @@
-(() => {
-  "use strict";
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const pageNames = {
-    dashboard: "DASHBOARD", guides: "GAME GUIDES", tools: "DEVELOPER TOOLS",
-    checklist: "PROJECT CHECKLIST", settings: "SETTINGS", about: "ABOUT"
-  };
-  const storageKey = "curry-ac-vr-v1";
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (_) { saved = {}; }
+const pages = ["home","bot","items","guides","settings"];
+const names = {home:"DASHBOARD",bot:"CURRY BOT",items:"ITEM CATALOG",guides:"VR GUIDES",settings:"SETTINGS"};
+const catalog = [
+  {name:"Red Crowbar",icon:"🪝",type:"Tool"},
+  {name:"Flashlight",icon:"🔦",type:"Utility"},
+  {name:"Blue Crowbar",icon:"🪝",type:"Tool"},
+  {name:"Medkit",icon:"🧰",type:"Utility"},
+  {name:"Toy Hammer",icon:"🔨",type:"Tool"},
+  {name:"Golden Key",icon:"🗝️",type:"Collectible"},
+  {name:"Lantern",icon:"🏮",type:"Utility"},
+  {name:"Radio",icon:"📻",type:"Utility"},
+  {name:"Red Balloon",icon:"🎈",type:"Collectible"}
+];
+let spawned = [];
+const $ = id => document.getElementById(id);
 
-  function toast(message) {
-    const el = $("#toast");
-    el.textContent = message;
-    el.classList.add("show");
-    clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => el.classList.remove("show"), 2300);
-  }
+function showPage(page){
+  if(!pages.includes(page)) return;
+  document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));
+  document.querySelectorAll(".nav").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+  $("crumb").textContent=names[page];
+  $("sidebar").classList.remove("open");
+}
+document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.go)));
+$("menuToggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 
-  function showPage(name) {
-    if (!pageNames[name]) return;
-    $$(".page").forEach(page => page.classList.toggle("active", page.id === `page-${name}`));
-    $$(".nav-item").forEach(button => {
-      const active = button.dataset.page === name;
-      button.classList.toggle("active", active);
-      if (active) button.setAttribute("aria-current", "page");
-      else button.removeAttribute("aria-current");
-    });
-    $("#crumb").textContent = pageNames[name];
-    $("#sidebar").classList.remove("open");
-    $("#menuToggle").setAttribute("aria-expanded", "false");
-    window.location.hash = name;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  $$(".nav-item").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
-  $$("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
-  $("#quickSettings").addEventListener("click", () => showPage("settings"));
-  $("#menuToggle").addEventListener("click", () => {
-    const open = $("#sidebar").classList.toggle("open");
-    $("#menuToggle").setAttribute("aria-expanded", String(open));
+function addMessage(text,who="bot"){
+  const div=document.createElement("div");
+  div.className="message "+(who==="user"?"user-message":"bot-message");
+  const label=document.createElement("b"); label.textContent=who==="user"?"YOU":"CURRY BOT";
+  const p=document.createElement("p"); p.textContent=text;
+  div.append(label,p); $("chatLog").appendChild(div); $("chatLog").scrollTop=$("chatLog").scrollHeight;
+}
+function renderSpawned(){
+  $("homeCount").textContent=spawned.length;
+  const list=$("spawnedList"); list.replaceChildren();
+  if(!spawned.length){const empty=document.createElement("div");empty.className="empty";empty.innerHTML="No simulated items yet.<br>Send a spawn command to add one.";list.appendChild(empty);return;}
+  spawned.forEach((item,index)=>{
+    const row=document.createElement("div");row.className="spawn-item";
+    const icon=document.createElement("div");icon.className="item-icon";icon.textContent=item.icon;
+    const info=document.createElement("div");const b=document.createElement("b");b.textContent=item.name;const small=document.createElement("small");small.textContent="LOCAL SIMULATED ITEM";info.append(b,small);
+    const remove=document.createElement("button");remove.textContent="REMOVE";remove.setAttribute("aria-label","Remove "+item.name);remove.addEventListener("click",()=>{spawned.splice(index,1);renderSpawned();});
+    row.append(icon,info,remove);list.appendChild(row);
   });
-  document.addEventListener("click", event => {
-    if (window.innerWidth <= 760 && $("#sidebar").classList.contains("open") &&
-        !$("#sidebar").contains(event.target) && !$("#menuToggle").contains(event.target)) {
-      $("#sidebar").classList.remove("open");
-      $("#menuToggle").setAttribute("aria-expanded", "false");
-    }
+}
+function spawn(name){
+  const normalized=name.toLowerCase().trim();
+  const found=catalog.find(item=>item.name.toLowerCase()===normalized || item.name.toLowerCase().includes(normalized));
+  if(!found) return false;
+  spawned.push(found);renderSpawned();return true;
+}
+function handleCommand(raw){
+  const command=raw.trim();if(!command)return;
+  addMessage(command,"user");
+  const lower=command.toLowerCase();
+  if(lower.startsWith("spawn ")){
+    const requested=lower.slice(6).replace(/^a\s+/,"").trim();
+    const match=catalog.find(item=>item.name.toLowerCase()===requested || item.name.toLowerCase().includes(requested));
+    if(match && spawn(match.name)) addMessage("Added "+match.name+" to the website's simulated item list. This is only a local demo, not an in-game spawn.");
+    else addMessage("I couldn't find that item in the demo catalog. Open Item catalog to see available items.");
+  }else if(lower==="list items"||lower==="show items"){
+    addMessage(spawned.length?"Currently simulated: "+spawned.map(x=>x.name).join(", "):"There are no simulated items yet. Try: spawn flashlight.");
+  }else if(lower==="clear items"||lower==="clear all"){
+    spawned=[];renderSpawned();addMessage("Cleared all simulated items from this browser session.");
+  }else if(lower==="help"||lower==="commands"){
+    addMessage("Commands: spawn [item name], list items, clear items, and help. Example: spawn red crowbar.");
+  }else addMessage("I can help with the demo commands. Try “help” or “spawn red crowbar”.");
+}
+$("commandForm").addEventListener("submit",e=>{e.preventDefault();handleCommand($("commandInput").value);$("commandInput").value="";$("commandInput").focus();});
+document.querySelectorAll("[data-command]").forEach(btn=>btn.addEventListener("click",()=>handleCommand(btn.dataset.command)));
+$("clearItems").addEventListener("click",()=>{spawned=[];renderSpawned();addMessage("All simulated items cleared.");});
+function renderCatalog(filter=""){
+  const grid=$("catalogGrid");grid.replaceChildren();
+  catalog.filter(item=>item.name.toLowerCase().includes(filter.toLowerCase())).forEach(item=>{
+    const card=document.createElement("article");card.className="catalog-item";
+    const icon=document.createElement("div");icon.className="item-icon";icon.textContent=item.icon;
+    const title=document.createElement("b");title.textContent=item.name;
+    const type=document.createElement("small");type.textContent=item.type;
+    const button=document.createElement("button");button.textContent="ADD TO SIMULATOR";button.addEventListener("click",()=>{spawn(item.name);addMessage("Added "+item.name+" from the catalog to the local simulator.");});
+    card.append(icon,title,type,button);grid.appendChild(card);
   });
-
-  const taskInputs = $$("[data-task]");
-  function updateTasks() {
-    const completed = taskInputs.filter(input => input.checked).length;
-    const percent = Math.round(completed / taskInputs.length * 100);
-    $("#taskCount").textContent = `${String(completed).padStart(2, "0")} / 04`;
-    $("#progressLabel").textContent = `${percent}% COMPLETE`;
-    $("#progressFill").style.width = `${percent}%`;
-    saved.tasks = Object.fromEntries(taskInputs.map(input => [input.dataset.task, input.checked]));
-    persist();
-  }
-  taskInputs.forEach(input => {
-    input.checked = Boolean(saved.tasks && saved.tasks[input.dataset.task]);
-    input.addEventListener("change", updateTasks);
-  });
-  updateTasks();
-
-  function persist() {
-    try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
-    catch (_) { toast("Browser storage is unavailable."); }
-  }
-
-  $("#resetChecklist").addEventListener("click", () => {
-    taskInputs.forEach(input => { input.checked = false; });
-    updateTasks();
-    toast("Checklist reset.");
-  });
-
-  $("#displayName").value = saved.displayName || "";
-  $("#reduceMotion").checked = Boolean(saved.reduceMotion);
-  $("#glowLevel").value = saved.glowLevel || "normal";
-  function applyPreferences() {
-    document.body.classList.toggle("reduce-motion", Boolean(saved.reduceMotion));
-    document.body.classList.remove("glow-soft", "glow-strong");
-    if (saved.glowLevel === "soft") document.body.classList.add("glow-soft");
-    if (saved.glowLevel === "strong") document.body.classList.add("glow-strong");
-  }
-  applyPreferences();
-  $("#saveSettings").addEventListener("click", () => {
-    saved.displayName = $("#displayName").value.trim().slice(0, 24);
-    saved.reduceMotion = $("#reduceMotion").checked;
-    saved.glowLevel = $("#glowLevel").value;
-    persist();
-    applyPreferences();
-    $("#saveStatus").textContent = "Saved on this device.";
-    toast("Settings saved.");
-    setTimeout(() => { $("#saveStatus").textContent = ""; }, 3000);
-  });
-
-  $("#year").textContent = new Date().getFullYear();
-  const initialPage = window.location.hash.replace("#", "");
-  if (pageNames[initialPage]) showPage(initialPage);
-})();
+  if(!grid.children.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="No matching demo items.";grid.appendChild(empty);}
+}
+$("itemSearch").addEventListener("input",e=>renderCatalog(e.target.value));
+$("saveSettings").addEventListener("click",()=>{localStorage.setItem("curryDisplayName",$("displayName").value.trim());$("saveStatus").textContent="Saved on this device.";});
+$("displayName").value=localStorage.getItem("curryDisplayName")||"";
+$("year").textContent=new Date().getFullYear();
+renderCatalog();renderSpawned();
